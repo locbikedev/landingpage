@@ -642,6 +642,11 @@ img.card__media {
   object-position: 50% 70%;
 }
 
+/* Expedição: a poster, so the card crops to the two trucks in its middle */
+#passeios-4x4 #expedicoes-4x4 img.card__media {
+  object-position: 50% 48%;
+}
+
 .card__body > .card__price {
   margin-top: auto;
   color: var(--color-muted);
@@ -896,6 +901,13 @@ img.card__media {
 .tour-gallery__track video {
   object-fit: contain;
   background: var(--color-navy);
+}
+
+/* Product shots (a bike on white): shown whole, never cropped */
+.tour-gallery__track img.is-product {
+  padding: var(--space-4);
+  object-fit: contain;
+  background: #ffffff;
 }
 
 .tour-gallery__btn {

@@ -24,13 +24,13 @@ Pages in `index.html` (each `<section>` is one full-screen page):
 | Page | id | Contents |
 |---|---|---|
 | Hero | `#inicio` | Headline, CTAs, trust strip |
-| Bike Tour | `#bike-tour` | The full tour (up to 5h), what's included |
+| Bike Tour | `#bike-tour` | The full tour (up to 4h), what's included |
 | Roteiros Bike | `#roteiros` | Text blocks: `#urbanos-pocos` (links to Urbanos), `#noturno-pocos` (opens the Passeio Noturno dialog), `#mtb-pocos` (links to MTB pela região) |
 | Urbanos | `#urbanos-cidade` | E-Bike cards: `#recanto-japones-fonte-dos-amores`, `#cristo-cristaleria`, `#veu-das-noivas`, `#passeio-noturno` |
 | MTB pela região | `#mtb-regiao` | E-Bike cards: `#fazenda-cafe-azeite`, `#pico-do-gaviao`, `#vinicola`, `#santa-clara`, `#serra-da-mantiqueira` |
 | Grandes roteiros | `#grandes-roteiros` | Cards: `#caminho-da-fe` (with date list), `#serra-da-canastra`, `#rota-do-vulcao` |
 | Locação avulsa | `#locacao` | Price tiles: `#bikes-urbanas`, `#e-bikes-urbanas`, `#locacao-mtb`, `#locacao-e-mtb`, `#locacao-speed`, `#bike-infantil`, `#acessorios`, plus a "Como funciona" tile |
-| Passeios 4x4 | `#passeios-4x4` | Cards (one photo each so far): `#fazenda-cafe-azeite-4x4`, `#pico-do-gaviao-4x4`, `#vinicola-4x4` (Vinícola Primeira Estrada) |
+| Passeios 4x4 | `#passeios-4x4` | Cards (one photo each so far): `#fazenda-cafe-azeite-4x4`, `#pico-do-gaviao-4x4`, `#vinicola-4x4` (Vinícola Primeira Estrada), `#expedicoes-4x4` (Expedições with Oficina Arlindo: poster, next departure, WhatsApp and Instagram direct buttons) |
 | Quem somos | `#quem-somos` | Story, mission/vision/values |
 | Vale-presente | `#vale-presente` | |
 | FAQ, Contato | `#faq`, `#contato` | |
