@@ -227,6 +227,36 @@ function initGalleries() {
   });
 }
 
+// Opening hours card: mark today's row and show whether the shop is open right now, in Poços de
+// Caldas time whatever the visitor's clock says. Minutes from midnight; Sunday has no hours (by booking).
+// Holidays aren't known here, so on a weekday holiday the pill still follows the weekday hours.
+const OPENING_HOURS = { 1: [510, 1080], 2: [510, 1080], 3: [510, 1080], 4: [510, 1080], 5: [510, 1080], 6: [480, 720] };
+
+function initOpeningHours() {
+  const card = document.querySelector("[data-hours]");
+  if (!card) return;
+  const status = card.querySelector("[data-hours-status]");
+  const weekdays = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+  const clock = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Sao_Paulo", weekday: "short", hour: "numeric", minute: "numeric", hourCycle: "h23",
+  });
+
+  const update = () => {
+    const now = Object.fromEntries(clock.formatToParts(new Date()).map((part) => [part.type, part.value]));
+    const day = weekdays[now.weekday];
+    const minutes = (Number(now.hour) % 24) * 60 + Number(now.minute);
+    const hours = OPENING_HOURS[day];
+    status.dataset.state = !hours ? "booking" : minutes >= hours[0] && minutes < hours[1] ? "open" : "closed";
+    status.hidden = false;
+    card.querySelectorAll("[data-days]").forEach((row) => {
+      row.classList.toggle("is-today", row.dataset.days.split(" ").includes(String(day)));
+    });
+  };
+
+  update();
+  setInterval(update, 60 * 1000);
+}
+
 function initFooterYear() {
   document.querySelectorAll("[data-year]").forEach((el) => {
     el.textContent = new Date().getFullYear();
@@ -240,3 +270,4 @@ initNav();
 initTourDialogs();
 initGalleries();
 initFooterYear();
+initOpeningHours();

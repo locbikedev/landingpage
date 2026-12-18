@@ -1626,6 +1626,155 @@ img.card__media {
   gap: var(--space-2);
 }
 
+/* Opening hours: a cream card with the brand's offset yellow shadow. main.js marks today's row
+   and shows the live open/closed pill (Poços de Caldas time) */
+.hours {
+  max-width: 30rem;
+  padding: var(--space-4);
+  border-radius: var(--radius-leaf);
+  background: var(--color-yellow-light);
+  box-shadow: 0.6rem 0.6rem 0 var(--color-yellow);
+}
+
+.hours__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.hours__title {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 1.1rem;
+}
+
+/* Clock badge: a navy disc (::before) with the tours' time icon in yellow on top (::after) */
+.hours__title::before {
+  content: "";
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--color-navy);
+}
+
+.hours__title::after {
+  content: "";
+  position: absolute;
+  left: 0.5rem;
+  top: 50%;
+  width: 1.25rem;
+  height: 1.25rem;
+  translate: 0 -50%;
+  background: var(--color-yellow);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='13' r='8.5'/%3E%3Cpath d='M12 8.5V13l3 2M9.5 2.5h5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Live pill: only the span matching data-state shows */
+.hours__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.3em 0.85em;
+  border-radius: 999px;
+  background: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.hours__status[hidden] {
+  display: none;
+}
+
+.hours__status::before {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--dot, var(--color-muted));
+}
+
+.hours__status[data-state="open"] { --dot: #1fa855; color: #157a3e; }
+.hours__status[data-state="closed"] { --dot: #b8bccb; color: var(--color-muted); }
+.hours__status[data-state="booking"] { --dot: var(--color-blue); color: var(--color-blue); }
+
+.hours__status > span {
+  display: none;
+}
+
+.hours__status[data-state="open"] > [data-state="open"],
+.hours__status[data-state="closed"] > [data-state="closed"],
+.hours__status[data-state="booking"] > [data-state="booking"] {
+  display: inline;
+}
+
+.hours__list > div {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  margin-inline: calc(-1 * var(--space-3));
+  border-radius: 999px;
+}
+
+/* Straight dashed dividers between rows (a border would bend with the pill's rounding) */
+.hours__list > div + div::before {
+  content: "";
+  position: absolute;
+  inset: 0 var(--space-3) auto;
+  border-top: 1px dashed var(--color-border);
+}
+
+.hours__list > .is-today::before,
+.hours__list > .is-today + div::before {
+  display: none;
+}
+
+.hours__list dt {
+  color: var(--color-muted);
+}
+
+.hours__list dd {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* Today's row: a white pill, as if circled on the schedule */
+.hours__list > .is-today {
+  background: #ffffff;
+}
+
+.hours__list > .is-today dt {
+  color: var(--color-navy);
+  font-weight: 700;
+}
+
+.hours__note {
+  margin-top: var(--space-3);
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hours__status[data-state="open"]::before {
+    animation: hours-pulse 2s ease-out infinite;
+  }
+
+  @keyframes hours-pulse {
+    0% { box-shadow: 0 0 0 0 rgb(31 168 85 / 0.55); }
+    70%, 100% { box-shadow: 0 0 0 0.45rem rgb(31 168 85 / 0); }
+  }
+}
+
 .contact__map {
   align-self: stretch;
   width: 100%;
