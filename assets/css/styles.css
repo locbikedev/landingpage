@@ -1,6 +1,6 @@
 /* =========================================================
    Locbike — styles
-   Skeleton only: structure + layout. Visual design TBD.
+   Tokens, reset, layout, components, sections, then the Motion block at the end.
    ========================================================= */
 
 /* ---------- Tokens ---------- */
@@ -740,8 +740,25 @@ img.card__media {
   }
 }
 
+.tour-dialog__body:focus-visible {
+  outline: none; /* it takes focus on open (main.js), like the dialog */
+}
+
 .tour-dialog__body > * + * {
   margin-top: var(--space-3);
+}
+
+/* The booking button stays in view at the bottom of the text column, over a strip that fades
+   out the text scrolling under it (which also hints there's more below the hidden scrollbar) */
+.tour-dialog__cta {
+  position: sticky;
+  bottom: 0;
+  padding-block: var(--space-4) var(--space-3);
+  background: linear-gradient(rgb(255 255 255 / 0), var(--color-bg) var(--space-4));
+}
+
+.tour-dialog__body > .tour-dialog__cta {
+  margin-top: 0;
 }
 
 .tour-dialog__body > h3 {

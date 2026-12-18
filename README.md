@@ -6,15 +6,16 @@ Landing page for LocBikePocos, a cycle-tourism agency and bike rental in Poços 
 
 ```
 index.html            # single page, one <section> per block
-404.html              # GitHub Pages not-found page
+404.html              # GitHub Pages not-found page (the one file with a <base>, see Deploy)
 assets/css/styles.css # tokens, reset, layout, components, sections
 assets/js/main.js     # WhatsApp links, mobile nav, footer year
 assets/js/motion.js   # scroll-driven cyclists, reveals, link/click effects (decorative)
-assets/img/           # images, favicon
+assets/img/           # images, favicon, og-image.jpg (1200×630 link preview)
 assets/img/passeios/  # web-ready tour photos/clips (generated from assets/passeios/)
 assets/img/hero/      # hero background video + poster
 assets/img/deco/      # decorative background SVGs: topo map, placeholder scene, clouds, step chainring
 assets/passeios/      # owner's raw photos/videos + info.txt per itinerary (source material, not served)
+tools/check.py        # consistency checks: translations, links, card vs dialog (see Checks)
 .nojekyll             # serve files as-is (skip Jekyll processing)
 ```
 
@@ -24,20 +25,25 @@ Pages in `index.html` (each `<section>` is one full-screen page):
 |---|---|---|
 | Hero | `#inicio` | Headline, CTAs, trust strip |
 | Bike Tour | `#bike-tour` | The full tour (up to 5h), what's included |
-| Roteiros Bike | `#roteiros` | Text blocks (no cards until there are itineraries): `#urbanos-pocos`, `#noturno-pocos`, `#mtb-pocos` (links to MTB pela região) |
+| Roteiros Bike | `#roteiros` | Text blocks: `#urbanos-pocos` (links to Urbanos), `#noturno-pocos` (opens the Passeio Noturno dialog), `#mtb-pocos` (links to MTB pela região) |
+| Urbanos | `#urbanos-cidade` | E-Bike cards: `#recanto-japones-fonte-dos-amores`, `#cristo-cristaleria`, `#veu-das-noivas`, `#passeio-noturno` |
 | MTB pela região | `#mtb-regiao` | E-Bike cards: `#fazenda-cafe-azeite`, `#pico-do-gaviao`, `#vinicola`, `#santa-clara`, `#serra-da-mantiqueira` |
 | Grandes roteiros | `#grandes-roteiros` | Cards: `#caminho-da-fe` (with date list), `#serra-da-canastra`, `#rota-do-vulcao` |
-| Locação avulsa | `#locacao` | Cards: `#bikes-urbanas`, `#e-bikes`, `#bike-infantil`, `#acessorios` |
-| Passeios 4x4 | `#passeios-4x4` | Cards (no photos yet): `#fazenda-cafe-azeite-4x4`, `#pico-do-gaviao-4x4`, `#vinicola-4x4` (Vinícola Primeira Estrada) |
+| Locação avulsa | `#locacao` | Price tiles: `#bikes-urbanas`, `#e-bikes-urbanas`, `#locacao-mtb`, `#locacao-e-mtb`, `#locacao-speed`, `#bike-infantil`, `#acessorios`, plus a "Como funciona" tile |
+| Passeios 4x4 | `#passeios-4x4` | Cards (one photo each so far): `#fazenda-cafe-azeite-4x4`, `#pico-do-gaviao-4x4`, `#vinicola-4x4` (Vinícola Primeira Estrada) |
 | Quem somos | `#quem-somos` | Story, mission/vision/values |
 | Vale-presente | `#vale-presente` | |
 | FAQ, Contato | `#faq`, `#contato` | |
 
-The header menu is Roteiros Bike, Locação avulsa, Passeios 4x4, Quem somos, Vale-presente, plus the Reservar button (goes to Contato). Pages follow that order. The menus have dropdowns (desktop, ≥1100px) linking straight to each card. The Roteiros Bike dropdown lists only Urbanos Poços, Noturno Poços, MTB Poços and the Grandes roteiros; the MTB pela região tours are reached from the MTB pages and the footer. Text in `[brackets]` is placeholder content still to be written.
+The header menu is Roteiros Bike, Locação avulsa, Passeios 4x4, Quem somos, Vale-presente, plus the Reservar button (goes to Contato). Pages follow that order. The menus have dropdowns (desktop, ≥1100px) linking straight to each card. The Roteiros Bike dropdown lists only Urbanos Poços, Noturno Poços, MTB Poços and the Grandes roteiros; the individual urban and MTB pela região tours are reached from their pages and the footer. Text in `[brackets]` is placeholder content still to be written.
 
 ### Tours (cards + "Ver detalhes" dialogs)
 
-Each tour card in MTB pela região, Grandes roteiros and Passeios 4x4 has a "Ver detalhes" button (`data-dialog-open`) that opens the `<dialog>` right after it: a photo strip (plus a short clip where there is one), the full description, facts, incluso/não incluso, prices and a WhatsApp button with a prefilled message. The text was copied by hand from `assets/passeios/<folder>/info.txt` into `index.html`. Editing an info.txt does not change the site, so update the matching card and dialog in `index.html` too. The info.txt files describe the E-Bike versions. The 4x4 cards have their own text from the owner (not from an info.txt) and no photos yet. Their prices are for the whole group (up to 4 people). Clicking anywhere on a card with a dialog opens it. The card grows into the dialog as it opens, and closing shrinks it back onto the card (`openDialog`/`closeDialog` in `main.js`; no animation with reduced motion).
+Each card in Urbanos, MTB pela região, Grandes roteiros, Locação avulsa and Passeios 4x4 has a "Ver detalhes" button (`data-dialog-open`) that opens the `<dialog>` right after it: a photo strip (plus a short clip where there is one), the full description, facts, incluso/não incluso, prices and a WhatsApp button with a prefilled message. The text was copied by hand from `assets/passeios/<folder>/info.txt` into `index.html`. Editing an info.txt does not change the site, so update the matching card and dialog in `index.html` too. Prices and stats appear on both the card and its dialog; `tools/check.py` flags them when they disagree. The info.txt files describe the E-Bike versions. The 4x4 cards have their own text from the owner (not from an info.txt) and one photo each so far. Their prices are for the whole group (up to 4 people). Clicking anywhere on a card with a dialog opens it.
+
+- **Opening and closing**: the dialog fades in with a slight zoom and fades out on close (`openDialog`/`closeDialog` in `main.js`; no animation with reduced motion).
+- **Focus and scrolling**: the text column takes focus on open, so the arrow keys, Space and PageUp/PageDown scroll the description. While a dialog is open the page behind it stays put. The listeners that hold it are only attached while a dialog is open, so they never slow down normal scrolling.
+- **Booking button**: the WhatsApp button sits in `.tour-dialog__cta` at the end of the text, and stays pinned to the bottom of the column over a fade while the text scrolls.
 
 The raw photos/videos in `assets/passeios/` are far too big to serve (2–13 MB photos, up to 85 MB clips). The page uses resized, metadata-free copies in `assets/img/passeios/<slug>/`:
 
@@ -76,19 +82,33 @@ Organic shapes and bike motifs. Background pictures live in `assets/img/deco/`. 
   - Clouds are still a looping CSS layer: speed is `data-layer`, tile width is `data-tile` (must match the CSS `--tile`).
   - Without JS, the static mountains in `.hero__fallback` show instead.
 - **Scroll hint**: a bouncing arrow centred in the hero (`.hero__scroll`) links to the first page, `#bike-tour`.
-- **Reveal**: content fades up as each page arrives. The selector list lives in both `motion.js` (`REVEAL_SELECTOR`) and the CSS. Keep them in sync.
 - **Click effects**: button ripple, heading "swoosh" when you land on a section, active nav link while scrolling.
 - **Bike bits**: the big wheels and kicker wheels roll as you scroll (CSS scroll-driven animations; they stay still in browsers without them). Cards lean when hovered, the chainring on buttons turns on hover, split images slowly change shape, and clouds drift across the hero.
 - Everything is disabled for visitors with *reduce motion* turned on.
 
-Keep all paths relative (`assets/...`, not `/assets/...`). GitHub Pages serves project sites from `/<repo-name>/`, so absolute paths break.
+Keep all paths relative (`assets/...`, not `/assets/...`). GitHub Pages serves project sites from `/<repo-name>/`, so absolute paths break. The exceptions are the absolute link-preview URLs (see Link previews) and `404.html`. GitHub Pages serves `404.html` at whatever path was missing, so its `<base href="/landingpage/">` points its relative links back at the site root.
 
 ## Configuration
 
 - **WhatsApp:** `WHATSAPP_NUMBER` (currently (35) 9 9779-0123) and the default `WHATSAPP_MESSAGE` are at the top of `assets/js/main.js`. They apply to every element with `data-whatsapp`. Every booking button sets its own prefilled message with `data-whatsapp="..."`, naming the tour or rental it books, so a new card's button needs one too. The `href` in the HTML is a plain `wa.me` fallback for when JS is off.
 - **Contacts:** WhatsApp and Instagram (`@locbikepocos`) only. There's no email on purpose.
-- **Languages:** Portuguese is written in the HTML; English (`assets/js/i18n-en.js`) and Spanish (`assets/js/i18n-es.js`) are things18n dictionaries keyed by that Portuguese text (elements marked `data-t`, attributes listed in `data-t-attr`). Visitors get their browser's language, or pick PT / EN / ES in the header; `?lang=es` forces one. New or changed text needs an entry in both files, or it shows in Portuguese. `?i18n=debug` outlines anything missing.
+- **Languages:** Portuguese is written in the HTML; English (`assets/js/i18n-en.js`) and Spanish (`assets/js/i18n-es.js`) are things18n dictionaries keyed by that Portuguese text (elements marked `data-t`, attributes listed in `data-t-attr`). Visitors get their browser's language, or pick PT / EN / ES in the header; `?lang=es` forces one. New or changed text needs an entry in both files, or it shows in Portuguese. `?i18n=debug` outlines anything missing on the page, and `tools/check.py` lists it.
 - **Map:** the Contato page embeds Google Maps (no API key) for Av. Francisco Sales, 969.
+- **Link previews:** `og:image` is `assets/img/og-image.jpg` (1200×630, under 300 KB for WhatsApp; made from `caminho-da-fe/04-1600.webp` plus `logo-light.webp`). Crawlers don't resolve relative URLs, so `og:url`, `og:image` and the canonical link in `index.html` are absolute (`https://locbikedev.github.io/landingpage/`). WhatsApp caches previews, so a changed image can take a while to show on links already shared.
+
+## Checks
+
+```sh
+python3 tools/check.py
+```
+
+No dependencies. It fails (exit code 1) when:
+
+- a `data-t` text or `data-t-attr` value has no English or Spanish entry;
+- an id is used twice, or a `#link` or `data-dialog-open` points at a missing id;
+- a card disagrees with its own dialog on the title, the price (the lowest dialog price when the card says "a partir de"), the distance, the elevation, the duration or the level.
+
+It also warns about dictionary entries nothing uses any more and `[placeholder]` text still on the page. Run it after editing text or prices.
 
 ## Local preview
 
@@ -102,3 +122,5 @@ python3 -m http.server 8000
 1. Push to `main`.
 2. In the repo, open **Settings → Pages**.
 3. Under **Source**, choose **Deploy from a branch**, then pick `main` and `/ (root)`.
+
+Moving to a custom domain (served from `/`)? Add a `CNAME` file and update three things: the `<base>` in `404.html` becomes `/`, and the canonical, `og:url` and `og:image` URLs in `index.html` take the new domain.

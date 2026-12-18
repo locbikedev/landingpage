@@ -7,12 +7,21 @@
   <title data-t>LocBike | Cicloturismo em Poços de Caldas MG</title>
   <meta name="description" content="Agência especializada em cicloturismo, passeios guiados e locação de bicicletas em Poços de Caldas – MG: bike tour, roteiros urbanos e MTB, passeios 4x4 e E-Bikes." data-t-attr="content">
 
-  <!-- Open Graph (link previews on WhatsApp, Instagram, etc.) -->
+  <!-- Link previews (WhatsApp, Instagram, etc.) and the canonical address. Crawlers don't resolve
+       relative URLs here, so these are absolute: update them all if the site moves to its own domain. -->
+  <link rel="canonical" href="https://locbikedev.github.io/landingpage/">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://locbikedev.github.io/landingpage/">
+  <meta property="og:site_name" content="LocBikePocos">
   <meta property="og:title" content="LocBike | Cicloturismo em Poços de Caldas MG" data-t-attr="content">
   <meta property="og:description" content="Conheça e aventure-se em Poços de Caldas de bike e E-Bike." data-t-attr="content">
-  <meta property="og:image" content="assets/img/og-image.jpg">
+  <meta property="og:image" content="https://locbikedev.github.io/landingpage/assets/img/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Grupo de ciclistas da LocBike em um mirante da Serra da Mantiqueira">
   <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="assets/img/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -175,7 +184,7 @@
         <div class="grid grid--3">
           <div class="value route-text" id="urbanos-pocos">
             <h3 data-t>Urbanos Poços</h3>
-            <p data-t>Os cartões-postais de Poços de Caldas em um só pedal de E-Bike: Thermas Antônio Carlos, Serra do Cristo, Palace Casino, Praça Pedro Sanches, Fonte dos Amores, Recanto Japonês e muito mais, com paradas para fotos e as histórias da cidade.</p>
+            <p data-t>Os cartões-postais de Poços de Caldas de E-Bike, com guia e paradas para fotos: do Cristo à Fonte dos Amores, da Cristaleria às cachoeiras do Véu das Noivas.</p>
             <a class="btn btn--ghost" href="#urbanos-cidade" data-t>Ver roteiros urbanos</a>
           </div>
 
@@ -248,7 +257,9 @@
                 <dl class="tour-prices">
                   <div><dt data-t>Por ciclista</dt><dd data-t>R$ 290,00</dd></div>
                 </dl>
-                <a class="btn btn--primary" href="https://wa.me/5535997790123" data-whatsapp="Olá! Quero reservar o passeio Recanto Japonês e Fonte dos Amores de E-Bike com a LocBike." data-t data-t-attr="data-whatsapp">Reservar pelo WhatsApp</a>
+                <div class="tour-dialog__cta">
+                  <a class="btn btn--primary" href="https://wa.me/5535997790123" data-whatsapp="Olá! Quero reservar o passeio Recanto Japonês e Fonte dos Amores de E-Bike com a LocBike." data-t data-t-attr="data-whatsapp">Reservar pelo WhatsApp</a>
+                </div>
               </div>
             </dialog>
           </article>
@@ -297,7 +308,9 @@
                 <dl class="tour-prices">
                   <div><dt data-t>Por ciclista</dt><dd data-t>R$ 350,00</dd></div>
                 </dl>
-                <a class="btn btn--primary" href="https://wa.me/5535997790123" data-whatsapp="Olá! Quero reservar o passeio Cristo e Cristaleria de E-Bike com a LocBike." data-t data-t-attr="data-whatsapp">Reservar pelo WhatsApp</a>
+                <div class="tour-dialog__cta">
+                  <a class="btn btn--primary" href="https://wa.me/5535997790123" data-whatsapp="Olá! Quero reservar o passeio Cristo e Cristaleria de E-Bike com a LocBike." data-t data-t-attr="data-whatsapp">Reservar pelo WhatsApp</a>
+                </div>
               </div>
             </dialog>
           </article>
@@ -346,7 +359,9 @@
                 <dl class="tour-prices">
                   <div><dt data-t>Por ciclista</dt><dd data-t>R$ 390,00</dd></div>
                 </dl>
-                <a class="btn btn--primary" href="https://wa.me/5535997790123" data-whatsapp="Olá! Quero reservar o passeio Véu das Noivas de E-Bike com a LocBike." data-t data-t-attr="data-whatsapp">Reservar pelo WhatsApp</a>
+                <div class="tour-dialog__cta">
+                  <a class="btn btn--primary" href="https://wa.me/5535997790123" data-whatsapp="Olá! Quero reservar o passeio Véu das Noivas de E-Bike com a LocBike." data-t data-t-attr="data-whatsapp">Reservar pelo WhatsApp</a>
+                </div>
               </div>
             </dialog>
           </article>
@@ -395,7 +410,9 @@
                 <dl class="tour-prices">
                   <div><dt data-t>Por ciclista</dt><dd data-t>R$ 290,00</dd></div>
                 </dl>
-                <a class="btn btn--primary" href="https://wa.me/5535997790123" data-whatsapp="Olá! Quero reservar o Passeio Noturno de E-Bike com a LocBike." data-t data-t-attr="data-whatsapp">Reservar pelo WhatsApp</a>
+                <div class="tour-dialog__cta">
+                  <a class="btn btn--primary" href="https://wa.me/5535997790123" data-whatsapp="Olá! Quero reservar o Passeio Noturno de E-Bike com a LocBike." data-t data-t-attr="data-whatsapp">Reservar pelo WhatsApp</a>
+                </div>
               </div>
             </dialog>
           </article>
@@ -479,7 +496,9 @@
                   <div><dt data-t>Privado individual</dt><dd data-t>R$ 890,00</dd></div>
                   <div><dt data-t>Privado acima de 2 ciclistas</dt><dd data-t>R$ 790,00</dd></div>
                 </dl>
-                <a class="btn btn--primary" href="https://wa.me/5535997790123" data-whatsapp="Olá! Quero reservar o passeio Fazenda de Café e Azeite de E-Bike com a LocBike." data-t data-t-attr="data-whatsapp">Reservar pelo WhatsApp</a>
+                <div class="tour-dialog__cta">
+                  <a class="btn btn--primary" href="https://wa.me/5535997790123" data-whatsapp="Olá! Quero reservar o passeio Fazenda de Café e Azeite de E-Bike com a LocBike." data-t data-t-attr="data-whatsapp">Reservar pelo WhatsApp</a>
+                </div>
               </div>
             </dialog>
           </article>
@@ -534,7 +553,9 @@
                   <div><dt data-t>Privado individual</dt><dd data-t>R$ 990,00</dd></div>
                   <div><dt data-t>Privado acima de 2 ciclistas</dt><dd data-t>R$ 890,00</dd></div>
                 </dl>
-                <a class="btn btn--primary" href="https://wa.me/5535997790123" data-whatsapp="Olá! Quero reservar o passeio Pico do Gavião de E-Bike com a LocBike." data-t data-t-attr="data-whatsapp">Reservar pelo WhatsApp</a>
+                <div class="tour-dialog__cta">
+                  <a class="btn btn--primary" href="https://wa.me/5535997790123" data-whatsapp="Olá! Quero reservar o passeio Pico do Gavião de E-Bike com a LocBike." data-t data-t-attr="data-whatsapp">Reservar pelo WhatsApp</a>
+                </div>
               </div>
             </dialog>
           </article>
@@ -605,7 +626,9 @@
                   <div><dt data-t>Privado individual</dt><dd data-t>R$ 990,00</dd></div>
                   <div><dt data-t>Privado acima de 2 ciclistas</dt><dd data-t>R$ 890,00</dd></div>
                 </dl>
-                <a class="btn btn--primary" href="https://wa.me/5535997790123" data-whatsapp="Olá! Quero reservar o passeio Vinícola Estrada Real de E-Bike com a LocBike." data-t data-t-attr="data-whatsapp">Reservar pelo WhatsApp</a>
+                <div class="tour-dialog__cta">
+                  <a class="btn btn--primary" href="https://wa.me/5535997790123" data-whatsapp="Olá! Quero reservar o passeio Vinícola Estrada Real de E-Bike com a LocBike." data-t data-t-attr="data-whatsapp">Reservar pelo WhatsApp</a>
+                </div>
               </div>
             </dialog>
           </article>
@@ -663,7 +686,9 @@
                   <div><dt data-t>Privado individual</dt><dd data-t>R$ 890,00</dd></div>
                   <div><dt data-t>Privado acima de 2 ciclistas</dt><dd data-t>R$ 790,00</dd></div>
                 </dl>
-                <a class="btn btn--primary" href="https://wa.me/5535997790123" data-whatsapp="Olá! Quero reservar o passeio Igreja Santa Clara de E-Bike com a LocBike." data-t data-t-attr="data-whatsapp">Reservar pelo WhatsApp</a>
+                <div class="tour-dialog__cta">
+                  <a class="btn btn--primary" href="https://wa.me/5535997790123" data-whatsapp="Olá! Quero reservar o passeio Igreja Santa Clara de E-Bike com a LocBike." data-t data-t-attr="data-whatsapp">Reservar pelo WhatsApp</a>
+                </div>
               </div>
             </dialog>
           </article>
@@ -721,7 +746,9 @@
                   <div><dt data-t>Privado individual</dt><dd data-t>R$ 990,00</dd></div>
                   <div><dt data-t>Privado acima de 2 ciclistas</dt><dd data-t>R$ 890,00</dd></div>
                 </dl>
-                <a class="btn btn--primary" href="https://wa.me/5535997790123" data-whatsapp="Olá! Quero reservar o passeio Serra da Mantiqueira de E-Bike com a LocBike." data-t data-t-attr="data-whatsapp">Reservar pelo WhatsApp</a>
+                <div class="tour-dialog__cta">
+                  <a class="btn btn--primary" href="https://wa.me/5535997790123" data-whatsapp="Olá! Quero reservar o passeio Serra da Mantiqueira de E-Bike com a LocBike." data-t data-t-attr="data-whatsapp">Reservar pelo WhatsApp</a>
+                </div>
               </div>
             </dialog>
           </article>
@@ -790,7 +817,9 @@
                   </ul>
                 </div>
                 <p class="tour-note" data-t>Valores, datas e roteiro completo sob consulta pelo WhatsApp.</p>
-                <a class="btn btn--primary" href="https://wa.me/5535997790123" data-whatsapp="Olá! Quero solicitar um orçamento para o roteiro Caminho da Fé com a LocBike." data-t data-t-attr="data-whatsapp">Solicite um orçamento</a>
+                <div class="tour-dialog__cta">
+                  <a class="btn btn--primary" href="https://wa.me/5535997790123" data-whatsapp="Olá! Quero solicitar um orçamento para o roteiro Caminho da Fé com a LocBike." data-t data-t-attr="data-whatsapp">Solicite um orçamento</a>
+                </div>
               </div>
             </dialog>
           </article>
@@ -831,7 +860,9 @@
                 <p data-t>No coração de Minas Gerais, a Serra da Canastra abriga o Parque Nacional onde nasce o Rio São Francisco. É um cenário de chapadões a perder de vista, campos rupestres, paredões de pedra e cachoeiras impressionantes, como a Casca d'Anta, além de ser a terra do famoso queijo Canastra.</p>
                 <p data-t>Nossa expedição percorre as estradas de terra da serra, com subidas épicas, mirantes sobre o mar de nuvens e paradas para banho de cachoeira, sempre com guia, E-Bikes e veículo de apoio da LocBikePocos.</p>
                 <p class="tour-note" data-t>Valores, datas e roteiro completo sob consulta pelo WhatsApp.</p>
-                <a class="btn btn--primary" href="https://wa.me/5535997790123" data-whatsapp="Olá! Quero solicitar um orçamento para o roteiro Serra da Canastra com a LocBike." data-t data-t-attr="data-whatsapp">Solicite um orçamento</a>
+                <div class="tour-dialog__cta">
+                  <a class="btn btn--primary" href="https://wa.me/5535997790123" data-whatsapp="Olá! Quero solicitar um orçamento para o roteiro Serra da Canastra com a LocBike." data-t data-t-attr="data-whatsapp">Solicite um orçamento</a>
+                </div>
               </div>
             </dialog>
           </article>
@@ -870,7 +901,9 @@
                 <p data-t>Poços de Caldas fica dentro da cratera de um antigo vulcão, extinto há milhões de anos: uma formação geológica única, cercada de serras. A Rota do Vulcão percorre as cidades e paisagens que contornam essa caldeira, entre Minas Gerais e São Paulo.</p>
                 <p data-t>São estradas rurais e de asfalto, mirantes com mar de nuvens sobre as represas, cidadezinhas charmosas como Caconde e muita natureza pelo caminho. Um roteiro para quem quer pedalar longe, com guia, E-Bikes e todo o apoio da LocBikePocos.</p>
                 <p class="tour-note" data-t>Valores, datas e roteiro completo sob consulta pelo WhatsApp.</p>
-                <a class="btn btn--primary" href="https://wa.me/5535997790123" data-whatsapp="Olá! Quero solicitar um orçamento para o roteiro Rota do Vulcão com a LocBike." data-t data-t-attr="data-whatsapp">Solicite um orçamento</a>
+                <div class="tour-dialog__cta">
+                  <a class="btn btn--primary" href="https://wa.me/5535997790123" data-whatsapp="Olá! Quero solicitar um orçamento para o roteiro Rota do Vulcão com a LocBike." data-t data-t-attr="data-whatsapp">Solicite um orçamento</a>
+                </div>
               </div>
             </dialog>
           </article>
@@ -911,7 +944,9 @@
                   <div><dt data-t>Por período</dt><dd data-t>R$ 90,00</dd></div>
                 </dl>
                 <p class="tour-note" data-t>Idade mínima de 15 anos, com acompanhante responsável. O período vai da manhã até a noite do mesmo dia.</p>
-                <a class="btn btn--primary" href="https://wa.me/5535997790123" data-whatsapp="Olá! Quero alugar uma bike urbana com a LocBike." data-t data-t-attr="data-whatsapp">Reservar pelo WhatsApp</a>
+                <div class="tour-dialog__cta">
+                  <a class="btn btn--primary" href="https://wa.me/5535997790123" data-whatsapp="Olá! Quero alugar uma bike urbana com a LocBike." data-t data-t-attr="data-whatsapp">Reservar pelo WhatsApp</a>
+                </div>
               </div>
             </dialog>
           </article>
@@ -940,7 +975,9 @@
                   <div><dt data-t>Por período</dt><dd data-t>R$ 90,00</dd></div>
                 </dl>
                 <p class="tour-note" data-t>Idade mínima de 15 anos, com acompanhante responsável. O período vai da manhã até a noite do mesmo dia.</p>
-                <a class="btn btn--primary" href="https://wa.me/5535997790123" data-whatsapp="Olá! Quero alugar uma e-bike urbana com a LocBike." data-t data-t-attr="data-whatsapp">Reservar pelo WhatsApp</a>
+                <div class="tour-dialog__cta">
+                  <a class="btn btn--primary" href="https://wa.me/5535997790123" data-whatsapp="Olá! Quero alugar uma e-bike urbana com a LocBike." data-t data-t-attr="data-whatsapp">Reservar pelo WhatsApp</a>
+                </div>
               </div>
             </dialog>
           </article>
@@ -968,7 +1005,9 @@
                   <div><dt data-t>Por período</dt><dd data-t>R$ 90,00</dd></div>
                 </dl>
                 <p class="tour-note" data-t>Idade mínima de 15 anos, com acompanhante responsável. O período vai da manhã até a noite do mesmo dia.</p>
-                <a class="btn btn--primary" href="https://wa.me/5535997790123" data-whatsapp="Olá! Quero alugar uma MTB com a LocBike." data-t data-t-attr="data-whatsapp">Reservar pelo WhatsApp</a>
+                <div class="tour-dialog__cta">
+                  <a class="btn btn--primary" href="https://wa.me/5535997790123" data-whatsapp="Olá! Quero alugar uma MTB com a LocBike." data-t data-t-attr="data-whatsapp">Reservar pelo WhatsApp</a>
+                </div>
               </div>
             </dialog>
           </article>
@@ -996,7 +1035,9 @@
                   <div><dt data-t>Por período</dt><dd data-t>R$ 490,00</dd></div>
                 </dl>
                 <p class="tour-note" data-t>Idade mínima de 15 anos, com acompanhante responsável. O período vai da manhã até a noite do mesmo dia.</p>
-                <a class="btn btn--primary" href="https://wa.me/5535997790123" data-whatsapp="Olá! Quero alugar uma MTB elétrica com a LocBike." data-t data-t-attr="data-whatsapp">Reservar pelo WhatsApp</a>
+                <div class="tour-dialog__cta">
+                  <a class="btn btn--primary" href="https://wa.me/5535997790123" data-whatsapp="Olá! Quero alugar uma MTB elétrica com a LocBike." data-t data-t-attr="data-whatsapp">Reservar pelo WhatsApp</a>
+                </div>
               </div>
             </dialog>
           </article>
@@ -1024,7 +1065,9 @@
                   <div><dt data-t>Por período</dt><dd data-t>R$ 120,00</dd></div>
                 </dl>
                 <p class="tour-note" data-t>Idade mínima de 15 anos, com acompanhante responsável. O período vai da manhã até a noite do mesmo dia.</p>
-                <a class="btn btn--primary" href="https://wa.me/5535997790123" data-whatsapp="Olá! Quero alugar uma speed com a LocBike." data-t data-t-attr="data-whatsapp">Reservar pelo WhatsApp</a>
+                <div class="tour-dialog__cta">
+                  <a class="btn btn--primary" href="https://wa.me/5535997790123" data-whatsapp="Olá! Quero alugar uma speed com a LocBike." data-t data-t-attr="data-whatsapp">Reservar pelo WhatsApp</a>
+                </div>
               </div>
             </dialog>
           </article>
@@ -1053,7 +1096,9 @@
                   <div><dt data-t>Por período</dt><dd data-t>R$ 80,00</dd></div>
                 </dl>
                 <p class="tour-note" data-t>Idade mínima de 5 anos, com acompanhante responsável. O período vai da manhã até a noite do mesmo dia.</p>
-                <a class="btn btn--primary" href="https://wa.me/5535997790123" data-whatsapp="Olá! Quero alugar uma bike infantil com a LocBike." data-t data-t-attr="data-whatsapp">Reservar pelo WhatsApp</a>
+                <div class="tour-dialog__cta">
+                  <a class="btn btn--primary" href="https://wa.me/5535997790123" data-whatsapp="Olá! Quero alugar uma bike infantil com a LocBike." data-t data-t-attr="data-whatsapp">Reservar pelo WhatsApp</a>
+                </div>
               </div>
             </dialog>
           </article>
@@ -1087,7 +1132,9 @@
                   <div><dt data-t>Por período, a partir de</dt><dd data-t>R$ 25,00</dd></div>
                 </dl>
                 <p class="tour-note" data-t>O período vai da manhã até a noite do mesmo dia.</p>
-                <a class="btn btn--primary" href="https://wa.me/5535997790123" data-whatsapp="Olá! Quero alugar acessórios com a LocBike." data-t data-t-attr="data-whatsapp">Reservar pelo WhatsApp</a>
+                <div class="tour-dialog__cta">
+                  <a class="btn btn--primary" href="https://wa.me/5535997790123" data-whatsapp="Olá! Quero alugar acessórios com a LocBike." data-t data-t-attr="data-whatsapp">Reservar pelo WhatsApp</a>
+                </div>
               </div>
             </dialog>
           </article>
@@ -1106,7 +1153,7 @@
     </section>
 
     <!-- ===================== PASSEIOS 4X4 ===================== -->
-    <!-- Tours by 4x4 vehicle. Photos still to come from the owner. -->
+    <!-- Tours by 4x4 vehicle. One photo per tour so far; more to come from the owner. -->
     <section class="section" id="passeios-4x4" aria-labelledby="title-4x4" data-label="Passeios 4x4" data-t-attr="data-label">
       <div class="container">
         <header class="section__header">
@@ -1165,7 +1212,9 @@
                 <dl class="tour-prices">
                   <div><dt data-t>Até 4 pessoas</dt><dd data-t>R$ 590,00</dd></div>
                 </dl>
-                <a class="btn btn--primary" href="https://wa.me/5535997790123" data-whatsapp="Olá! Quero reservar o passeio Fazenda de Café e Azeite de 4x4 com a LocBike." data-t data-t-attr="data-whatsapp">Reservar pelo WhatsApp</a>
+                <div class="tour-dialog__cta">
+                  <a class="btn btn--primary" href="https://wa.me/5535997790123" data-whatsapp="Olá! Quero reservar o passeio Fazenda de Café e Azeite de 4x4 com a LocBike." data-t data-t-attr="data-whatsapp">Reservar pelo WhatsApp</a>
+                </div>
               </div>
             </dialog>
           </article>
@@ -1220,7 +1269,9 @@
                 <dl class="tour-prices">
                   <div><dt data-t>Até 4 pessoas</dt><dd data-t>R$ 990,00</dd></div>
                 </dl>
-                <a class="btn btn--primary" href="https://wa.me/5535997790123" data-whatsapp="Olá! Quero reservar o passeio Pico do Gavião de 4x4 com a LocBike." data-t data-t-attr="data-whatsapp">Reservar pelo WhatsApp</a>
+                <div class="tour-dialog__cta">
+                  <a class="btn btn--primary" href="https://wa.me/5535997790123" data-whatsapp="Olá! Quero reservar o passeio Pico do Gavião de 4x4 com a LocBike." data-t data-t-attr="data-whatsapp">Reservar pelo WhatsApp</a>
+                </div>
               </div>
             </dialog>
           </article>
@@ -1275,7 +1326,9 @@
                 <dl class="tour-prices">
                   <div><dt data-t>Até 4 pessoas</dt><dd data-t>R$ 990,00</dd></div>
                 </dl>
-                <a class="btn btn--primary" href="https://wa.me/5535997790123" data-whatsapp="Olá! Quero reservar o passeio Vinícola Primeira Estrada de 4x4 com a LocBike." data-t data-t-attr="data-whatsapp">Reservar pelo WhatsApp</a>
+                <div class="tour-dialog__cta">
+                  <a class="btn btn--primary" href="https://wa.me/5535997790123" data-whatsapp="Olá! Quero reservar o passeio Vinícola Primeira Estrada de 4x4 com a LocBike." data-t data-t-attr="data-whatsapp">Reservar pelo WhatsApp</a>
+                </div>
               </div>
             </dialog>
           </article>
@@ -1413,9 +1466,10 @@
       <nav aria-label="Roteiros e passeios" data-t-attr="aria-label">
         <h2 class="site-footer__heading" data-t>Roteiros e passeios</h2>
         <ul>
-          <li><a href="#urbanos-pocos" data-t>Urbanos Poços</a></li>
-          <li><a href="#noturno-pocos" data-t>Noturno Poços</a></li>
-          <li><a href="#mtb-pocos">MTB Poços</a></li>
+          <li><a href="#recanto-japones-fonte-dos-amores" data-t>Recanto Japonês e Fonte dos Amores</a></li>
+          <li><a href="#cristo-cristaleria" data-t>Cristo e Cristaleria</a></li>
+          <li><a href="#veu-das-noivas">Véu das Noivas</a></li>
+          <li><a href="#passeio-noturno" data-t>Passeio Noturno</a></li>
           <li><a href="#fazenda-cafe-azeite" data-t>Fazenda de Café e Azeite</a></li>
           <li><a href="#pico-do-gaviao">Pico do Gavião</a></li>
           <li><a href="#vinicola" data-t>Vinícola Estrada Real</a></li>

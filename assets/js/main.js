@@ -82,7 +82,10 @@ function initTourDialogs() {
     });
     dialog.addEventListener("close", () => {
       dialog.querySelectorAll("video").forEach((video) => video.pause());
+      if (!document.querySelector(".tour-dialog[open]")) holdPage(false);
     });
+    // The text column takes focus on open (openDialog), so it needs to be focusable
+    dialog.querySelector(".tour-dialog__body")?.setAttribute("tabindex", "-1");
   });
 }
 
@@ -105,7 +108,10 @@ function fade(dialog, opening) {
 function openDialog(dialog) {
   if (dialog.open) return;
   dialog.showModal();
-  dialog.focus(); // the dialog itself, so neither the close button nor the photo strip opens focused
+  holdPage(true);
+  // Focus the text column: the scrolling keys then scroll the description, and neither the close
+  // button nor the photo strip opens focused
+  (dialog.querySelector(".tour-dialog__body") ?? dialog).focus({ preventScroll: true });
   if (!prefersStill.matches) fade(dialog, true).then(() => dialog.getAnimations().forEach((animation) => animation.cancel()));
 }
 
@@ -151,7 +157,8 @@ function warmOnApproach(card, dialog) {
 // page's scrollbar on the spot, a flash at the window's edge on macOS. Instead, scrolling that would
 // reach the page is ignored; the dialog's text column and photo strip still scroll (their
 // overscroll-behavior keeps them from spilling over onto the page).
-const SCROLL_KEYS = new Set([" ", "PageUp", "PageDown", "Home", "End", "ArrowUp", "ArrowDown"]);
+// The listeners are only attached while a dialog is open: non-passive wheel/touch listeners make
+// every scroll wait for JS, which would slow down scrolling the page the rest of the time.
 let touchStart = null;
 
 // Sideways: along the photo strip, not down the page
@@ -161,11 +168,37 @@ function sideways(event) {
   return touchStart && Math.abs(touch.clientX - touchStart.x) > Math.abs(touch.clientY - touchStart.y);
 }
 
-function holdPage(event) {
-  if (!document.querySelector(".tour-dialog[open]")) return;
+// Which way a key scrolls: 1 down, -1 up, 0 for keys that don't scroll
+function keyDirection(event) {
+  switch (event.key) {
+    case "ArrowDown":
+    case "PageDown":
+    case "End":
+      return 1;
+    case "ArrowUp":
+    case "PageUp":
+    case "Home":
+      return -1;
+    case " ":
+      return event.shiftKey ? -1 : 1;
+    default:
+      return 0;
+  }
+}
+
+function canScroll(el, direction) {
+  return direction > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 1 : el.scrollTop > 0;
+}
+
+function keepPageStill(event) {
   const target = event.target instanceof Element ? event.target : null;
   if (event.type === "keydown") {
-    if (!SCROLL_KEYS.has(event.key) || target?.closest("a, button, input, select, textarea")) return;
+    const direction = keyDirection(event);
+    // Controls keep their own keys (Space on a button, a playing video…)
+    if (!direction || target?.closest("a, button, input, select, textarea, video")) return;
+    // The text column scrolls, until its end: past that the key would scroll the page instead
+    const column = target?.closest(".tour-dialog__body");
+    if (column && canScroll(column, direction)) return;
   } else if (target?.closest(".tour-dialog__body")) {
     return;
   } else if (target?.closest(".tour-gallery__track") && sideways(event)) {
@@ -174,8 +207,15 @@ function holdPage(event) {
   event.preventDefault();
 }
 
-document.addEventListener("touchstart", (event) => (touchStart = { x: event.touches[0].clientX, y: event.touches[0].clientY }), { passive: true });
-for (const type of ["wheel", "touchmove", "keydown"]) document.addEventListener(type, holdPage, { passive: false });
+function rememberTouch(event) {
+  touchStart = { x: event.touches[0].clientX, y: event.touches[0].clientY };
+}
+
+function holdPage(on) {
+  const method = on ? "addEventListener" : "removeEventListener";
+  document[method]("touchstart", rememberTouch, { passive: true });
+  for (const type of ["wheel", "touchmove", "keydown"]) document[method](type, keepPageStill, { passive: false });
+}
 
 // Photo strips inside the dialogs: arrow buttons step one photo at a time
 function initGalleries() {
