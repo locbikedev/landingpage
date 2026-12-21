@@ -1,0 +1,6 @@
+# Crawlers only read robots.txt at the root of a host, so this file only takes effect once the
+# site is on its own domain (tools/set-domain.py keeps the sitemap address below in step).
+User-agent: *
+Allow: /
+
+Sitemap: https://locbikedev.github.io/landingpage/sitemap.xml

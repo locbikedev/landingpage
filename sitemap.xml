@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The whole site is one page (English and Spanish are swapped in the browser, with no URLs of
+     their own). tools/set-domain.py keeps this address in step with the canonical link. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://locbikedev.github.io/landingpage/</loc>
+  </url>
+</urlset>

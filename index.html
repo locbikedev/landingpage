@@ -7,8 +7,9 @@
   <title data-t>LocBike | Cicloturismo em Poços de Caldas MG</title>
   <meta name="description" content="Agência especializada em cicloturismo, passeios guiados e locação de bicicletas em Poços de Caldas – MG: bike tour, roteiros urbanos e MTB, passeios 4x4 e E-Bikes." data-t-attr="content">
 
-  <!-- Link previews (WhatsApp, Instagram, etc.) and the canonical address. Crawlers don't resolve
-       relative URLs here, so these are absolute: update them all if the site moves to its own domain. -->
+  <!-- Link previews (WhatsApp, Instagram, etc.), the canonical address and the business data below.
+       Crawlers don't resolve relative URLs here, so these are absolute. To move the site to its own
+       domain, run tools/set-domain.py (see the README) instead of editing them by hand. -->
   <link rel="canonical" href="https://locbikedev.github.io/landingpage/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://locbikedev.github.io/landingpage/">
@@ -22,6 +23,52 @@
   <meta property="og:image:alt" content="Grupo de ciclistas da LocBike em um mirante da Serra da Mantiqueira">
   <meta property="og:locale" content="pt_BR">
   <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Business data for Google (local results, site name, opening hours). Keep it in step with the
+       Contato page and OPENING_HOURS in main.js. Test: https://search.google.com/test/rich-results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TravelAgency",
+        "@id": "https://locbikedev.github.io/landingpage/#empresa",
+        "name": "LocBikePocos",
+        "alternateName": "LocBike",
+        "description": "Agência especializada em cicloturismo, passeios guiados e locação de bicicletas em Poços de Caldas – MG: bike tour, roteiros urbanos e MTB, passeios 4x4 e E-Bikes.",
+        "url": "https://locbikedev.github.io/landingpage/",
+        "logo": "https://locbikedev.github.io/landingpage/assets/img/apple-touch-icon.png",
+        "image": "https://locbikedev.github.io/landingpage/assets/img/og-image.jpg",
+        "telephone": "+55 35 99779-0123",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Av. Francisco Sales, 969 – Centro",
+          "addressLocality": "Poços de Caldas",
+          "addressRegion": "MG",
+          "postalCode": "37701-700",
+          "addressCountry": "BR"
+        },
+        "hasMap": "https://www.google.com/maps/search/?api=1&query=Av.%20Francisco%20Sales%2C%20969%20-%20Centro%2C%20Po%C3%A7os%20de%20Caldas%20-%20MG",
+        "areaServed": { "@type": "City", "name": "Poços de Caldas" },
+        "openingHoursSpecification": [
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:30", "closes": "18:00" },
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "12:00" }
+        ],
+        "sameAs": ["https://www.instagram.com/locbikepocos"],
+        "knowsLanguage": ["pt-BR", "en", "es"]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://locbikedev.github.io/landingpage/#site",
+        "name": "LocBike",
+        "alternateName": "LocBikePocos",
+        "url": "https://locbikedev.github.io/landingpage/",
+        "inLanguage": "pt-BR",
+        "publisher": { "@id": "https://locbikedev.github.io/landingpage/#empresa" }
+      }
+    ]
+  }
+  </script>
 
   <link rel="icon" href="assets/img/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">

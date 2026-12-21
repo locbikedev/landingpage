@@ -132,6 +132,8 @@ def main():
                 errors.append(f"{page}: no {lang} translation for {key[:90]!r}")
 
         for n in root.walk():
+            if n.tag == "script":  # code and JSON, not page text
+                continue
             for c in n.children:
                 if isinstance(c, str):
                     for m in re.finditer(r"\[[^\]\n]{2,60}\]", c):
@@ -187,12 +189,59 @@ def main():
             if key not in used and json.dumps(key, ensure_ascii=False) not in js:
                 warnings.append(f"i18n-{lang}.js: {key[:90]!r} isn't used anywhere")
 
+    check_address(errors)
+
     for w in dict.fromkeys(warnings):
         print(f"warning: {w}")
     for e in errors:
         print(f"error: {e}")
     print(f"{len(errors)} error(s), {len(set(warnings))} warning(s)")
     return 1 if errors else 0
+
+
+def check_address(errors):
+    """The site's own address must agree everywhere: canonical, link previews, business data,
+    robots.txt, sitemap.xml, the 404 page's <base> and the CNAME file (tools/set-domain.py sets them all)."""
+    index = (ROOT / "index.html").read_text(encoding="utf-8")
+    canonical = re.search(r'<link rel="canonical" href="([^"]+)"', index)
+    if not canonical:
+        errors.append("index.html: no canonical link")
+        return
+    base = canonical[1]
+    host, path = re.match(r"https://([^/]+)(/.*)", base).groups()
+    fix = " (run tools/set-domain.py to set the address everywhere)"
+
+    for prop in ("og:url", "og:image"):
+        m = re.search(rf'<meta property="{prop}" content="([^"]+)"', index)
+        if not m or not m[1].startswith(base):
+            errors.append(f"index.html: {prop} isn't on {base}{fix}")
+
+    for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', index, re.S):
+        try:
+            data = json.loads(block)
+        except ValueError as e:
+            errors.append(f"index.html: the business data (ld+json) isn't valid JSON: {e}")
+            continue
+        for url in re.findall(r'"(https://[^"]+)"', json.dumps(data)):
+            if "github.io" in url or host in url:
+                if not url.startswith(base):
+                    errors.append(f"index.html: business data has {url}, not on {base}{fix}")
+
+    for name, pattern in (("robots.txt", r"Sitemap: (\S+)"), ("sitemap.xml", r"<loc>([^<]+)</loc>")):
+        for url in re.findall(pattern, (ROOT / name).read_text(encoding="utf-8")):
+            if not url.startswith(base):
+                errors.append(f"{name}: {url} isn't on {base}{fix}")
+
+    base404 = re.search(r'<base href="([^"]*)">', (ROOT / "404.html").read_text(encoding="utf-8"))
+    if not base404 or base404[1] != path:
+        errors.append(f'404.html: <base href> should be "{path}"{fix}')
+
+    cname = ROOT / "CNAME"
+    if host.endswith(".github.io"):
+        if cname.exists():
+            errors.append(f"CNAME exists, but the canonical address is still {base}{fix}")
+    elif not cname.exists() or cname.read_text(encoding="utf-8").strip() != host:
+        errors.append(f"CNAME should contain {host}{fix}")
 
 
 if __name__ == "__main__":
