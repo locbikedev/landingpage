@@ -3,4 +3,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://locbikedev.github.io/landingpage/sitemap.xml
+Sitemap: https://locbike.com.br/sitemap.xml
