@@ -363,6 +363,18 @@ main > .section:nth-of-type(4n)::after {
   color: inherit;
 }
 
+/* Instagram glyph before the label */
+.btn--instagram::before {
+  content: "";
+  display: inline-block;
+  width: 1.15em;
+  height: 1.15em;
+  margin-right: 0.5em;
+  vertical-align: -0.2em;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Crect x='2' y='2' width='20' height='20' rx='5.5'/%3E%3Ccircle cx='12' cy='12' r='4.5'/%3E%3Ccircle cx='17.5' cy='6.5' r='.5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
 .badge {
   display: inline-block;
   padding: var(--space-1) var(--space-2);
@@ -1468,7 +1480,8 @@ img.card__media {
   font-size: clamp(2rem, 6vw, 4rem);
 }
 
-.hero__actions {
+.hero__actions,
+.contact__actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
