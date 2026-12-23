@@ -1,6 +1,6 @@
 # LocBike
 
-Landing page for LocBikePocos, a cycle-tourism agency and bike rental in Poços de Caldas – MG. Plain HTML + CSS + JS with no build step, hosted on GitHub Pages.
+Landing page for LocBikePocos, a cycle-tourism agency and bike rental in Poços de Caldas – MG. Plain HTML + CSS + JS with no build step, hosted on GitHub Pages at <https://locbike.com.br/>.
 
 ## Structure
 
@@ -15,7 +15,7 @@ assets/img/passeios/  # web-ready tour photos/clips (generated from assets/passe
 assets/img/hero/      # hero background video + poster
 assets/img/deco/      # decorative background SVGs: topo map, placeholder scene, clouds, step chainring
 assets/passeios/      # owner's raw photos/videos + info.txt per itinerary (source material, not served)
-robots.txt            # crawler rules + sitemap address (only read once the site is at a domain root)
+robots.txt            # crawler rules + sitemap address
 sitemap.xml           # the one page, for Google Search Console
 tools/check.py        # consistency checks: translations, links, card vs dialog, site address (see Checks)
 tools/set-domain.py   # moves every absolute URL, 404.html's <base> and CNAME to a new address (see Deploy)
@@ -89,7 +89,7 @@ Organic shapes and bike motifs. Background pictures live in `assets/img/deco/`. 
 - **Bike bits**: the big wheels and kicker wheels roll as you scroll (CSS scroll-driven animations; they stay still in browsers without them). Cards lean when hovered, the chainring on buttons turns on hover, split images slowly change shape, and clouds drift across the hero.
 - Everything is disabled for visitors with *reduce motion* turned on.
 
-Keep all paths relative (`assets/...`, not `/assets/...`). GitHub Pages serves project sites from `/<repo-name>/`, so absolute paths break. The exceptions are the absolute link-preview URLs (see Link previews) and `404.html`. GitHub Pages serves `404.html` at whatever path was missing, so its `<base href="/landingpage/">` points its relative links back at the site root.
+Keep all paths relative (`assets/...`, not `/assets/...`). The site now sits at the root of its domain, but relative paths also keep it working when opened from disk or served from `/<repo-name>/` on github.io. The exceptions are the absolute link-preview URLs (see Link previews) and `404.html`. GitHub Pages serves `404.html` at whatever path was missing, so its `<base href="/">` points its relative links back at the site root.
 
 ## Configuration
 
@@ -128,15 +128,26 @@ python3 -m http.server 8000
 2. In the repo, open **Settings → Pages**.
 3. Under **Source**, choose **Deploy from a branch**, then pick `main` and `/ (root)`.
 
-### Moving to locbikepocos.com.br
+### Domains
 
-Today `locbikepocos.com.br` is only a redirect (on its Locaweb hosting) to the old Loja Integrada store, which is what Google indexes. Don't swap that redirect for one to the github.io address: Google would index the github.io address and the domain would gain nothing. Serve the domain from GitHub Pages directly, all on the same day:
+The site's address is `https://locbike.com.br/`. Pushing to `main` updates it. Keep the `CNAME` file: it ties the site to the domain.
 
-1. **Before touching DNS:** export or screenshot every DNS record in Locaweb (the domain's DNS is hosted there, not at Registro.br). Email runs through the `MX` record on its own server; leave it and the `TXT` (SPF) record as they are.
-2. **Verify the domain first** for the `locbikedev` organization (GitHub → organization Settings → Pages → Add a domain, then add the `TXT` record it gives). Visitors don't notice it, and it stops anyone else claiming the domain for their own Pages site while DNS points at GitHub.
-3. **DNS in Locaweb:** replace the root `A` record with GitHub Pages' four `A` records (`185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`), optionally the four `AAAA` records (`2606:50c0:8000::153` to `2606:50c0:8003::153`), and point `www` with a `CNAME` at `locbikedev.github.io`. Remove the old redirect in the hosting panel.
-4. **In the repo:** `python3 tools/set-domain.py https://locbikepocos.com.br/`, then `python3 tools/check.py`, commit and push. This writes `CNAME`, and from then on GitHub redirects the github.io address to the domain. Don't push it before step 3, or the site goes dark.
-5. **Settings → Pages:** confirm the custom domain shows `locbikepocos.com.br`, wait for the certificate, then tick **Enforce HTTPS**.
-6. **Google:** add the domain in [Search Console](https://search.google.com/search-console) as a *Domain* property (another `TXT` record), submit `https://locbikepocos.com.br/sitemap.xml`, and request indexing of the home page. Change the website link in the Google Business Profile, on Instagram and anywhere else that points at the store.
+Both domains are registered at Registro.br, which points them at Cloudflare's nameservers (`donna.ns.cloudflare.com` and `ignacio.ns.cloudflare.com`). DNS records are edited in Cloudflare (Free plan).
 
-Going back is the same script with `https://locbikedev.github.io/landingpage/`.
+| Domain | What it does | Records in Cloudflare |
+|---|---|---|
+| `locbike.com.br` | Serves this site from GitHub Pages | `A` on `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`. `CNAME` on `www`: `locbikedev.github.io`. All **DNS only** (grey cloud), so GitHub can renew the HTTPS certificate |
+| `locbikepocos.com.br` | Redirects (301) every address to `https://locbike.com.br/` | `A` on `@` and `www`: `192.0.2.1`, a placeholder. Both **Proxied** (orange cloud), because the Cloudflare Redirect Rule does the work |
+
+- **Email:** neither domain has any. The `TXT` records `v=spf1 -all` and `v=DMARC1; p=reject;` tell other servers to reject mail that claims to come from them. Change both before setting up email.
+- **GitHub verification:** keep the `_github-pages-challenge-locbikedev` `TXT` record. It stops anyone else claiming the domain for their own Pages site.
+- **HTTPS:** **Enforce HTTPS** is on in **Settings → Pages**.
+
+### Changing the address
+
+1. Verify the new domain in GitHub (account **Settings → Pages → Add a domain**).
+2. Point its DNS at GitHub Pages, with the same records as `locbike.com.br` above.
+3. Run `python3 tools/set-domain.py https://new-domain/`, then `python3 tools/check.py`, commit and push. Don't push before step 2, or the site goes offline.
+4. In **Settings → Pages**, wait for the certificate, then tick **Enforce HTTPS**.
+
+To go back to GitHub's own address, run the same script with `https://locbikedev.github.io/landingpage/`.
